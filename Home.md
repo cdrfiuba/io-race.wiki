@@ -1,23 +1,5 @@
 #Wiki de la barrera io-race
 
-## Del chili a github
-
-Para Migrar el repo de mercurial a git se realizarón lo siguiente:
-* Descargar el siguiente repositorio: https://github.com/frej/fast-export
-* Crear la carpeta para alojar el nuevo repositorio de git. Utilizar la siguiente secuencia de comandos:
-    mkdir io-race-git
-    cd io-race-git
-    git init
-* Luego ejecutar el programa antes decargado dentro de io-race-git de la siguiente manera:
-    hg-fast-export.sh -r io-race
-(io-race es el nombre del repo de mercurial).
-* Finalmente, realizar un checkout, agregar la ruta donde se encuentra alojado el repositorio de github y se realizar un push. A continuación la secuencia de comandos a utilizar:
-    git checkout
-    git remote add origin https://github.com/cdrfiuba/io-race.git
-    git push -u origin master
-
-
-
 ## Configuraciones para el uso de arduino
 
 Para utilizar arduino para programar la placa de la barrera previo hay que realizar un par de configuraciones. En primer lugar, se debe modificar el archivo **ARDUINO_PATH/hardware/arduino/boards.txt** y agregarle la placa de la barerra con los parámetros del micro y cristal correspondientes. Las líneas que se deben agregar son las siguientes:
@@ -50,3 +32,27 @@ Para utilizar arduino para programar la placa de la barrera previo hay que reali
     ##############################################################
 
 Una vez agregado el fragmento de código anterior, en la interfaz de arduino hay que seleccionar la placa **Arduino CdR** que se encuentra en **/herramientas/placa**. Luego, tenemos que seleccionar el programador del club en **/herramientas/programador** con la opción **USBtinyISP**. Finalmente, para subir el programa al micro se debe cliquear en el botón **/programa/subir usando programador** o simplemente usar el shortcut **CRTL+Mayús+U**.
+
+## Del chili a github
+
+Para Migrar el repo de mercurial a git se realizarón lo siguiente:
+1. Descargar el siguiente repositorio: **https://github.com/frej/fast-export**
+1. Crear la carpeta para alojar el nuevo repositorio de git. Utilizar la siguiente secuencia de comandos:
+
+    mkdir io-race-git
+    cd io-race-git
+    git init
+
+1. Luego ejecutar el programa antes decargado dentro de io-race-git de la siguiente manera:
+
+    hg-fast-export.sh -r io-race
+
+(io-race es el nombre del repo de mercurial).
+
+1. Finalmente, realizar un checkout, agregar la ruta donde se encuentra alojado el repositorio de github y se realizar un push. A continuación la secuencia de comandos a utilizar:
+
+    git checkout
+    git remote add origin https://github.com/cdrfiuba/io-race.git
+    git push -u origin master
+
+
