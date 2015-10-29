@@ -1,8 +1,8 @@
-#Wiki de la barrera io-race
+# Wiki de la barrera io-race
 
-## Configuraciones para el uso de arduino
+## Configuraciones para el uso de Arduino
 
-Para utilizar arduino para programar la placa de la barrera previo hay que realizar un par de configuraciones. En primer lugar, se debe modificar el archivo **ARDUINO_PATH/hardware/arduino/boards.txt** y agregarle la placa de la barerra con los parámetros del micro y cristal correspondientes. Las líneas que se deben agregar son las siguientes:
+Para utilizar Arduino para programar la placa de la barrera previo hay que realizar un par de configuraciones. En primer lugar, se debe modificar el archivo **ARDUINO_PATH/hardware/arduino/boards.txt** y agregarle la placa de la barrera con los parámetros del micro y cristal correspondientes. Las líneas que se deben agregar son las siguientes:
 
     ##############################################################
     cdr.name=Arduino CdR
@@ -31,29 +31,36 @@ Para utilizar arduino para programar la placa de la barrera previo hay que reali
     cdr.build.variant=standard
     ##############################################################
 
-Una vez agregado el fragmento de código anterior, en la interfaz de arduino hay que seleccionar la placa **Arduino CdR** que se encuentra en **/herramientas/placa**. Luego, tenemos que seleccionar el programador del club en **/herramientas/programador** con la opción **USBtinyISP**. Finalmente, para subir el programa al micro se debe cliquear en el botón **/programa/subir usando programador** o simplemente usar el shortcut **CRTL+Mayús+U**.
+Una vez agregado el fragmento de código anterior, en la interfaz de Arduino hay que seleccionar la placa **Arduino CdR** que se encuentra en **/herramientas/placa**. Luego, tenemos que seleccionar el programador del club en **/herramientas/programador** con la opción **USBtinyISP**. Finalmente, para subir el programa al micro se debe cliquear en el botón **/programa/subir usando programador** o simplemente usar el shortcut **CTRL+Mayús+U**.
 
-## Del chili a github
+## Del ChiliProject a Github
 
-Para Migrar el repo de mercurial a git se realizarón lo siguiente:
+Para Migrar el repo de mercurial a git se realizó lo siguiente:
 
-Descargar el siguiente repositorio: https://github.com/frej/fast-export
-
-Crear la carpeta para alojar el nuevo repositorio de git. Utilizar la siguiente secuencia de comandos:
+Crear la carpeta para alojar el nuevo repositorio de git e inicializarlo. Utilizar la siguiente secuencia de comandos:
 
     mkdir io-race-git
     cd io-race-git
     git init
 
-Luego ejecutar el programa antes decargado dentro de io-race-git de la siguiente manera:
+Descargar el repositorio [fast-export](https://github.com/frej/fast-export) y colocar su contenido en la nueva carpeta.
+
+Ejecutar el programa antes descargado dentro de `io-race-git` de la siguiente manera:
 
     hg-fast-export.sh -r io-race
 
-(io-race es el nombre del repo de mercurial).
+(`io-race` es el nombre del repo de mercurial).
 
-Finalmente, realizar un checkout, agregar la ruta donde se encuentra alojado el repositorio de github y se realizar un push. A continuación la secuencia de comandos a utilizar:
+Opcionalmente se puede indicar un encoding (para los autores y commits) con `-e ISO-8859-1` (si había acentos, por ejemplo), y se puede indicar una lista de autores con `-A autores.map`, donde `autores.map` es un archivo como el descripto en [git-svnimport(1)](https://www.kernel.org/pub/software/scm/git/docs/v1.5.3/git-svnimport.html).  
+Ejemplo de `autores.map`:
+
+    HernánChili = Hernán Chili <hernanchili@gmail.com>
+    OtroUsuario = Otro Usuario <otro_usuario@hotmail.com>
+
+Realizar un checkout, agregar la ruta donde se encuentra alojado el repositorio de Github y realizar un push. Utilizar la siguiente secuencia de comandos:
 
     git checkout
     git remote add origin https://github.com/cdrfiuba/io-race.git
     git push -u origin master
 
+Si algo sale mal y se trataba de un repositorio nuevo, siempre se puede borrar el repositorio en Github y volver a empezar. También es posible revisar con `git log` el resultado de la exportación antes de hacer un push a Github.
