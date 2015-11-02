@@ -63,4 +63,6 @@ Realizar un checkout, agregar la ruta donde se encuentra alojado el repositorio 
     git remote add origin https://github.com/cdrfiuba/io-race.git
     git push -u origin master
 
+En caso de existir más de un branch, es necesario también pushear todos los branches con `git push --all` (se hacen los 2 push por separado).
+
 Si algo sale mal y se trataba de un repositorio nuevo, siempre se puede borrar el repositorio en Github y volver a empezar. También es posible revisar con `git log` el resultado de la exportación antes de hacer un push a Github.
